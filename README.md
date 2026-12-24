@@ -4,16 +4,16 @@ Archivos que la app [Your Last Coach](https://providencehq.es/yourlastcoach/) de
 
 ## Reconocedor de platos (`food-vision-v2`)
 
-`siglip2_food_v2.tflite` es la parte de imagen de **SigLIP 2** ([google/siglip2-base-patch16-384](https://huggingface.co/google/siglip2-base-patch16-384)), de Google, publicada con licencia **Apache 2.0**.
+`siglip2_food_v2_android.tflite` y `siglip2_food_v2_ios.tflite` son la parte de imagen de **SigLIP 2** ([google/siglip2-base-patch16-384](https://huggingface.co/google/siglip2-base-patch16-384)), de Google, publicada con licencia **Apache 2.0**.
 
 Cambios respecto al original:
 - Reescrita en TensorFlow con los mismos pesos y convertida a TensorFlow Lite.
-- Pesos cuantizados a 8 bits (rango dinámico): 91 MB en vez de 353 MB.
+- Pesos cuantizados a 8 bits (rango dinámico): unos 91 MB en vez de 353 MB. El de iOS usa una escala por matriz y las multiplicaciones desplegadas, para que lo lea TensorFlow Lite 2.12.
 - Entrada: la foto de 384 × 384 en 576 cuadrados de 16 × 16 × 3, con valores de −1 a 1.
 - Salida: 35 vectores de 768, normalizados. El resumen final se hace, en la misma pasada, sobre la foto entera, 9 zonas de media foto y 25 de un tercio.
 
-- SHA-256: `3a82e510e618dd408f9a8d7517adaad005ed692a582538f3efc3b0712369ebc8`
-- Tamaño: 95.323.224 bytes
+- Android: SHA-256 `e9c7cbb3b27156fef09ec60321aa8de69e6a3521fabb16a8b1c4cec382c11e51`, 95.406.888 bytes
+- iOS: SHA-256 `65df104959daa0e630765f699712c1b7c46257e3f3384cb9a87617234ce9fe28`, 94.681.376 bytes
 
 ## Reconocedor de platos, versión anterior (`food-vision-v1`)
 
