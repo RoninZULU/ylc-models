@@ -2,7 +2,20 @@
 
 Archivos que la app [Your Last Coach](https://providencehq.es/yourlastcoach/) descarga una sola vez, cuando quien la usa lo pide. Todo funciona dentro del móvil: ninguna foto sale de él.
 
-## Reconocedor de platos (`food-vision-v1`)
+## Reconocedor de platos (`food-vision-v2`)
+
+`siglip2_food_v2.tflite` es la parte de imagen de **SigLIP 2** ([google/siglip2-base-patch16-384](https://huggingface.co/google/siglip2-base-patch16-384)), de Google, publicada con licencia **Apache 2.0**.
+
+Cambios respecto al original:
+- Reescrita en TensorFlow con los mismos pesos y convertida a TensorFlow Lite.
+- Pesos cuantizados a 8 bits (rango dinámico): 91 MB en vez de 353 MB.
+- Entrada: la foto de 384 × 384 en 576 cuadrados de 16 × 16 × 3, con valores de −1 a 1.
+- Salida: 35 vectores de 768, normalizados. El resumen final se hace, en la misma pasada, sobre la foto entera, 9 zonas de media foto y 25 de un tercio.
+
+- SHA-256: `3a82e510e618dd408f9a8d7517adaad005ed692a582538f3efc3b0712369ebc8`
+- Tamaño: 95.323.224 bytes
+
+## Reconocedor de platos, versión anterior (`food-vision-v1`)
 
 `siglip2_food_v1.tflite` es la parte de imagen de **SigLIP 2** ([google/siglip2-base-patch16-224](https://huggingface.co/google/siglip2-base-patch16-224)), de Google, publicada con licencia **Apache 2.0**.
 
